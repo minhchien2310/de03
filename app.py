@@ -11,7 +11,7 @@ DEFAULT_USERS = [
 ]
 
 def render_users(users):
-    html = '<meta charset="utf-8"><h1>Danh sach Users</h1><ul>'
+    html = '<meta charset="utf-8"><h1>Danh sach Users mc</h1><ul>'
     for uid, name in users:
         html += f"<li>{uid} - {name}</li>"
     html += "</ul>"
