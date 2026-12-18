@@ -24,7 +24,7 @@ def home():
         html += "</ul>"
         return html
     except Exception as e:
-        return f"<h1>App Running - Version 1</h1><p>DB note: {e}</p>"
+        return f"<h1>Nguyễn Minh Chiến</h1><p>DB note: {e}</p>"
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
