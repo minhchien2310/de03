@@ -10,20 +10,18 @@ DEFAULT_USERS = [
     (3, "Le Minh Chau"),
 ]
 
-def render_users(users, note=None):
+def render_users(users):
     html = '<meta charset="utf-8"><h1>Danh sach Users</h1><ul>'
     for uid, name in users:
         html += f"<li>{uid} - {name}</li>"
     html += "</ul>"
-    if note:
-        html += f"<p><small>{note}</small></p>"
     return html
 
 @app.route("/")
 def home():
     db_host = os.getenv("DB_HOST")
     if not db_host:
-        return render_users(DEFAULT_USERS, note="Cloud fallback (no DB_HOST configured)")
+        return render_users(DEFAULT_USERS)
 
     try:
         conn = mysql.connector.connect(
@@ -41,8 +39,8 @@ def home():
         cur.close()
         conn.close()
         return render_users(rows)
-    except Exception as e:
-        return render_users(DEFAULT_USERS, note=f"DB fallback: {e}")
+    except Exception:
+        return render_users(DEFAULT_USERS)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
